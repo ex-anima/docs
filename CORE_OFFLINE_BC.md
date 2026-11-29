@@ -34,7 +34,7 @@ v0.1.0의 공개 범위는 현재 관측, 조밀 은닉층 하나와 단일 선�
 
 ## CLI 설정과 시연 데이터
 
-`exanima-train CONFIG.json DEMONSTRATIONS.jsonl NEW_MODEL_DIRECTORY`는 시연 파일을 읽고 새 디렉터리에 모델을 저장한다. 필수 구성은 다음 예시의 첫 세 필드다. 학습 옵션을 생략하면 예시의 기본값을 사용한다.
+`exanima-train CONFIG.json DEMONSTRATIONS.jsonl NEW_MODEL_DIRECTORY [--loss-history]`는 시연 파일을 읽고 새 디렉터리에 모델을 저장한다. 필수 구성은 다음 예시의 첫 세 필드다. 학습 옵션을 생략하면 예시의 기본값을 사용한다.
 
 ```json
 {
@@ -62,6 +62,23 @@ v0.1.0의 공개 범위는 현재 관측, 조밀 은닉층 하나와 단일 선�
 [훈련 설정 JSON Schema](schemas/core-training-config.schema.json)와 [시연 한 행의 JSON Schema](schemas/core-demonstration.schema.json)는 구조를 검사한다. Core는 정수 필드의 토큰, 이름의 UTF-8 바이트 길이, 특성 수와 관측 길이의 일치, 라벨 존재 여부, `float` 유한성, 파라미터 총수를 실행 시 검사한다. 그래서 `hidden_units: 2.0`, 중복 특성명, `[0.1,true]` 관측, 설정에 없는 라벨은 오류다. 필수 필드와 알려진 옵션 외의 키는 무시되며 동작을 바꾸지 않는다.
 
 `exanima-infer MODEL_DIRECTORY`는 표준 입력의 JSON Lines 수치 배열을 순서대로 처리한다. 응답 행은 `index`, `label`, `logits`를 포함한 JSON 객체다. 형식 오류는 표준 오류로 알리고 종료 코드 1을 반환한다.
+
+### 에폭별 학습 손실
+
+`--loss-history`를 지정하면 모델 디렉터리에 UTF-8 JSON 파일 `loss-history.json`을 저장한다. `exanima-train`의 표준 출력은 `examples`, `epochs`, `seed`, `initial_loss`, `final_loss`가 들어 있는 요약이다. [Visualizer 설계 및 검증 기록](https://app.notion.com/p/4252b85101c8817dab7df9b486a3145f)
+
+```json
+{
+  "format": "exanima-loss-history-v1",
+  "metric": "mean_cross_entropy",
+  "epochs": 2,
+  "examples": 4,
+  "seed": 42,
+  "loss": [0.94, 0.53, 0.31]
+}
+```
+
+`loss`는 학습 전의 0번째 값과 각 에폭 완료 직후의 값을 순서대로 담는다. 길이는 `epochs + 1`이며 첫 값과 끝 값은 표준 출력의 시작·종료 손실과 같다. 각 값은 전체 학습 시연에서 계산한 가중치 없는 평균 교차 엔트로피다. 선택 옵션을 사용하면 중간 에폭마다 전체 학습 시연을 추가로 평가한다. 기록은 학습이 끝난 뒤 모델과 함께 저장된다.
 
 ## 모델 파일
 
