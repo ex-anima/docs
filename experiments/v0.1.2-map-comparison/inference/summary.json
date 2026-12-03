@@ -1,0 +1,30 @@
+{
+  "protocol_sha256": "4d2447c40cf353b1fc7f569c4fe78fc114e1e1f5af47b39047cc5a56bc3117b8",
+  "samples_sha256": "c5677ac7ac55046f7efc5f371505dc8eb04da3e13d8cc15311ca8929d4d25b3b",
+  "styles": {
+    "cautious": {
+      "samples": 18432,
+      "p50_ns": 32200.0,
+      "p95_ns": 73700,
+      "cpu_seconds_by_trial": [
+        0.078125,
+        0.109375,
+        0.109375
+      ],
+      "peak_working_set_bytes": 5246976,
+      "model_bytes": 6624
+    },
+    "aggressive": {
+      "samples": 18432,
+      "p50_ns": 25500.0,
+      "p95_ns": 64000,
+      "cpu_seconds_by_trial": [
+        0.0625,
+        0.078125,
+        0.125
+      ],
+      "peak_working_set_bytes": 5197824,
+      "model_bytes": 3874
+    }
+  }
+}

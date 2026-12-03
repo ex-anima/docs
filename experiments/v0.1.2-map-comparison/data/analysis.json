@@ -1,0 +1,465 @@
+{
+  "version": "v0.1.2",
+  "published_zip": "ExAnima-v0.1.2-windows-x64.zip",
+  "published_zip_sha256": "29a5727fecaea99741099450c7a4cad4eacefa7203968e0226e5463f216ac626",
+  "release_source_base_commits": {
+    "core": "93f136b4f05d4cc8cd9f5c0b8899a27883c36c0f",
+    "combat-sandbox": "9e0397b78746db8ef90d4b0a0fdbb1fbac4301fb",
+    "experiment-suite": "36b20803806c0ac1239c6e325d0b5ee570e7c56e",
+    "docs": "a1adc5325a798fb2470dded92a60ade2e91b4dfe",
+    "neural-visualizer": "556688de5fd75b7950aeb9174b54be9ff9d79e29"
+  },
+  "sources": {
+    "standard": {
+      "protocol": "data/standard-protocol.json",
+      "protocol_sha256": "74836b3a41273036386a5a83cb3ec356b9f7f21f4dfdfaa3a0dc2591b66f668a",
+      "summary_sha256": "6ef25a0e6eec182dba7b3a60ee15a7274055fd6752784322a223f13838caf413",
+      "verified_replays": 96
+    },
+    "inset": {
+      "protocol": "data/inset-protocol.json",
+      "protocol_sha256": "e68432fbc76fe9f36aebb54e4d111da45a1aac4d322135270fcbed28e32437a7",
+      "summary_sha256": "603cecb7116a912b4082c1ba5c09ad5b36446cf3ab66cfb29dc5d834dd469a5a",
+      "verified_replays": 96
+    }
+  },
+  "protocol_common": {
+    "candidate_sha256": "62f5b1da14662fdbe6f5c63e7619f37d64b39f54d3746bebf84130d7a47ffca2",
+    "inference_sha256": "db8a95a452bade1d1b3c2335a397315c64d292b92640db64971fc0329cf5854d",
+    "sandbox_sha256": "49fff79947c418a6bb15b98d70784401e580515b388ddfd7c4cd5f5b07411866",
+    "seeds": [
+      1741797911,
+      1597941849,
+      3875114228,
+      1714166141,
+      1653573579,
+      1804767414,
+      2878414017,
+      4154503956,
+      3825265939,
+      900687829,
+      1295854445,
+      97431795,
+      1839542433,
+      1585864652,
+      3957097066,
+      3407074950,
+      421930278,
+      3659270974,
+      3508969249,
+      3626066450,
+      1916943221,
+      2375913611,
+      2510995839,
+      2658233192,
+      3969745516,
+      1418059587,
+      3791761847,
+      1741566495,
+      3993642753,
+      2092160645,
+      3693848844,
+      2578778804,
+      2824829469,
+      2378927909,
+      1982763636,
+      2924123377,
+      1255318708,
+      3895542242,
+      1429356599,
+      1669771024,
+      2697091639,
+      2451002100,
+      2779595769,
+      3154429856,
+      2382787475,
+      979187061,
+      3050405732,
+      2915073836
+    ],
+    "models": {
+      "cautious": {
+        "movement": "screen",
+        "sha256": {
+          "model.json": "37353cdd70216385bb24c97451fec3e7295c2d0bf3b45b1fb5f41a2d5fedd252",
+          "weights.bin": "04b6a5fa2813a3119dd43006a948b8a51234e3fbb3aa22c0114ce6b4d2462377"
+        }
+      },
+      "aggressive": {
+        "movement": "relative",
+        "sha256": {
+          "model.json": "f3457086feb5af1e84768d266dd61aa14c9cbbad13753388645abee4d8831118",
+          "weights.bin": "4de15c280bda60d400ba7e98e6b4afa7112e7eb9c5c713bd15f707e933c66619"
+        }
+      }
+    },
+    "tick_limit": 3600,
+    "decision_interval_ticks": 6
+  },
+  "total_verified_episodes": 192,
+  "identical_initial_positions_and_hp_for_each_seed": true,
+  "groups": {
+    "standard": {
+      "cautious": {
+        "episodes": 48,
+        "outcomes": {
+          "won": 48
+        },
+        "median_attack_distance": 186.70476831499028,
+        "median_retreat_share": 0.7769209431345354,
+        "windup_exposed_ticks": 1403,
+        "windup_ticks": 2495,
+        "episodes_without_windup": 0,
+        "median_first_approach_tick": 30.0,
+        "episodes_without_approach": 0,
+        "opponent_minus_model_first_approach": {
+          "positive": 0,
+          "tie": 1,
+          "negative": 47,
+          "unavailable": 0,
+          "median": -30.0
+        },
+        "episodes_with_melee_during_recovery": 0,
+        "total_melee_during_recovery": 0,
+        "total_melee": 0,
+        "total_ranged": 384,
+        "recovery_windows_with_melee": 0,
+        "recovery_windows": 62,
+        "median_episode_recovery_melee_delay_ticks": null
+      },
+      "aggressive": {
+        "episodes": 48,
+        "outcomes": {
+          "won": 48
+        },
+        "median_attack_distance": 82.14571540918911,
+        "median_retreat_share": 0.24918062549568576,
+        "windup_exposed_ticks": 4043,
+        "windup_ticks": 6647,
+        "episodes_without_windup": 0,
+        "median_first_approach_tick": 24.0,
+        "episodes_without_approach": 0,
+        "opponent_minus_model_first_approach": {
+          "positive": 0,
+          "tie": 0,
+          "negative": 48,
+          "unavailable": 0,
+          "median": -24.0
+        },
+        "episodes_with_melee_during_recovery": 48,
+        "total_melee_during_recovery": 212,
+        "total_melee": 292,
+        "total_ranged": 0,
+        "recovery_windows_with_melee": 184,
+        "recovery_windows": 184,
+        "median_episode_recovery_melee_delay_ticks": 45.25
+      }
+    },
+    "inset": {
+      "cautious": {
+        "episodes": 48,
+        "outcomes": {
+          "won": 48
+        },
+        "median_attack_distance": 161.1414865703517,
+        "median_retreat_share": 0.4779469572573021,
+        "windup_exposed_ticks": 3583,
+        "windup_ticks": 4452,
+        "episodes_without_windup": 0,
+        "median_first_approach_tick": 30.0,
+        "episodes_without_approach": 0,
+        "opponent_minus_model_first_approach": {
+          "positive": 0,
+          "tie": 1,
+          "negative": 47,
+          "unavailable": 0,
+          "median": -30.0
+        },
+        "episodes_with_melee_during_recovery": 0,
+        "total_melee_during_recovery": 0,
+        "total_melee": 0,
+        "total_ranged": 384,
+        "recovery_windows_with_melee": 0,
+        "recovery_windows": 119,
+        "median_episode_recovery_melee_delay_ticks": null
+      },
+      "aggressive": {
+        "episodes": 48,
+        "outcomes": {
+          "won": 48
+        },
+        "median_attack_distance": 82.14571540918911,
+        "median_retreat_share": 0.24918062549568576,
+        "windup_exposed_ticks": 4043,
+        "windup_ticks": 6647,
+        "episodes_without_windup": 0,
+        "median_first_approach_tick": 24.0,
+        "episodes_without_approach": 0,
+        "opponent_minus_model_first_approach": {
+          "positive": 0,
+          "tie": 0,
+          "negative": 48,
+          "unavailable": 0,
+          "median": -24.0
+        },
+        "episodes_with_melee_during_recovery": 48,
+        "total_melee_during_recovery": 212,
+        "total_melee": 292,
+        "total_ranged": 0,
+        "recovery_windows_with_melee": 184,
+        "recovery_windows": 184,
+        "median_episode_recovery_melee_delay_ticks": 45.25
+      }
+    }
+  },
+  "paired_models": {
+    "standard": {
+      "cautious_minus_aggressive_attack_distance": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 119.85965611930362
+      },
+      "cautious_minus_aggressive_retreat_share": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.5253826194205699
+      },
+      "cautious_minus_aggressive_first_approach_ticks": {
+        "positive": 37,
+        "tie": 0,
+        "negative": 11,
+        "unavailable": 0,
+        "median": 6.0
+      },
+      "aggressive_minus_cautious_recovery_melee_count": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 4.0
+      },
+      "existing_style_rule": 48
+    },
+    "inset": {
+      "cautious_minus_aggressive_attack_distance": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 86.38476951231405
+      },
+      "cautious_minus_aggressive_retreat_share": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.23600738714388608
+      },
+      "cautious_minus_aggressive_first_approach_ticks": {
+        "positive": 37,
+        "tie": 0,
+        "negative": 11,
+        "unavailable": 0,
+        "median": 6.0
+      },
+      "aggressive_minus_cautious_recovery_melee_count": {
+        "positive": 48,
+        "tie": 0,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 4.0
+      },
+      "existing_style_rule": 48
+    }
+  },
+  "paired_maps": {
+    "cautious": {
+      "inset_minus_standard_median_attack_distance": {
+        "positive": 6,
+        "tie": 0,
+        "negative": 42,
+        "unavailable": 0,
+        "median": -20.895569927600235
+      },
+      "inset_minus_standard_retreat_share": {
+        "positive": 0,
+        "tie": 0,
+        "negative": 48,
+        "unavailable": 0,
+        "median": -0.2678014995816924
+      },
+      "inset_minus_standard_windup_exposure": {
+        "positive": 45,
+        "tie": 1,
+        "negative": 2,
+        "unavailable": 0,
+        "median": 0.22856890503949334
+      },
+      "inset_minus_standard_first_approach_tick": {
+        "positive": 10,
+        "tie": 28,
+        "negative": 10,
+        "unavailable": 0,
+        "median": 0.0
+      },
+      "inset_minus_standard_melee_during_recovery": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      }
+    },
+    "aggressive": {
+      "inset_minus_standard_median_attack_distance": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      },
+      "inset_minus_standard_retreat_share": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      },
+      "inset_minus_standard_windup_exposure": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      },
+      "inset_minus_standard_first_approach_tick": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      },
+      "inset_minus_standard_melee_during_recovery": {
+        "positive": 0,
+        "tie": 48,
+        "negative": 0,
+        "unavailable": 0,
+        "median": 0.0
+      }
+    }
+  },
+  "identical_replay_bodies_excluding_header": {
+    "cautious": 0,
+    "aggressive": 48
+  },
+  "episodes_touching_inset_boundary": {
+    "model_controlled": {
+      "cautious": 48,
+      "aggressive": 0
+    },
+    "opponent": {
+      "cautious": 0,
+      "aggressive": 0
+    }
+  },
+  "aggressive_melee_delay_after_recovery_start_ticks": {
+    "standard": {
+      "min": 28,
+      "max": 73,
+      "median_over_attempts": 45.0,
+      "at_recovery_start": 0
+    },
+    "inset": {
+      "min": 28,
+      "max": 73,
+      "median_over_attempts": 45.0,
+      "at_recovery_start": 0
+    }
+  },
+  "paired_model_order_positive_on_both_maps": {
+    "cautious_minus_aggressive_attack_distance": 48,
+    "cautious_minus_aggressive_retreat_share": 48,
+    "cautious_minus_aggressive_first_approach_ticks": 37,
+    "aggressive_minus_cautious_recovery_melee_count": 48,
+    "existing_style_rule": 48
+  },
+  "representative": {
+    "model": "cautious",
+    "seed": 2451002100,
+    "eligible_seeds": 48,
+    "selection": "Among cautious pairs that touch the inset boundary, closest paired retreat-share change to the 48-seed cautious median.",
+    "records": {
+      "standard": {
+        "layout": "standard",
+        "model": "cautious",
+        "seed": 2451002100,
+        "outcome": "won",
+        "ticks": 303,
+        "median_attack_distance": 175.6036194526103,
+        "retreat_ticks": 226,
+        "retreat_share": 0.7458745874587459,
+        "windup_ticks": 43,
+        "exposed_windup_ticks": 31,
+        "windup_exposure": 0.7209302325581395,
+        "first_approach_tick": 6,
+        "first_opponent_approach_tick": 0,
+        "first_windup_tick": 103,
+        "recovery_approach_input_ticks": 15,
+        "recovery_windows": 1,
+        "recovery_windows_with_melee": 0,
+        "melee_during_recovery": 0,
+        "melee_count": 0,
+        "ranged_count": 8,
+        "ranged_outside_enemy_range": 6,
+        "first_recovery_melee_tick": null,
+        "first_recovery_melee_start_tick": null,
+        "damage_received": 0,
+        "record_sha256": "140eef84c33a9bb0ea2f81c578ebb7387604df4612966abbb7830efe0f5388bf",
+        "record": "replays/cautious-2451002100-standard.tsv",
+        "first_inset_boundary_coordinate_tick": null,
+        "first_inset_boundary_coordinate": null,
+        "first_ranged_tick": 0,
+        "first_ranged_distance": 420.0011904745033
+      },
+      "inset": {
+        "layout": "inset",
+        "model": "cautious",
+        "seed": 2451002100,
+        "outcome": "won",
+        "ticks": 315,
+        "median_attack_distance": 170.63727314071392,
+        "retreat_ticks": 152,
+        "retreat_share": 0.48253968253968255,
+        "windup_ticks": 72,
+        "exposed_windup_ticks": 65,
+        "windup_exposure": 0.9027777777777778,
+        "first_approach_tick": 6,
+        "first_opponent_approach_tick": 0,
+        "first_windup_tick": 88,
+        "recovery_approach_input_ticks": 56,
+        "recovery_windows": 2,
+        "recovery_windows_with_melee": 0,
+        "melee_during_recovery": 0,
+        "melee_count": 0,
+        "ranged_count": 8,
+        "ranged_outside_enemy_range": 5,
+        "first_recovery_melee_tick": null,
+        "first_recovery_melee_start_tick": null,
+        "damage_received": 24,
+        "record_sha256": "b6d31756817869cb83049ca4f1e9f933877d367d734289ffe4e9926c414c1ddb",
+        "record": "replays/cautious-2451002100-inset.tsv",
+        "first_inset_boundary_coordinate_tick": 73,
+        "first_inset_boundary_coordinate": [
+          281.358215,
+          88.0
+        ],
+        "first_ranged_tick": 0,
+        "first_ranged_distance": 420.0011904745033
+      }
+    }
+  }
+}

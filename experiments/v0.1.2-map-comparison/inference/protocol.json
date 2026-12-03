@@ -1,0 +1,155 @@
+{
+  "candidate_sha256": "62f5b1da14662fdbe6f5c63e7619f37d64b39f54d3746bebf84130d7a47ffca2",
+  "inference_sha256": "db8a95a452bade1d1b3c2335a397315c64d292b92640db64971fc0329cf5854d",
+  "standard_summary_sha256": "6ef25a0e6eec182dba7b3a60ee15a7274055fd6752784322a223f13838caf413",
+  "workload_sha256": "fbce9fc500d05a1d37a7cbac8858d77df60a334ec7490fbaf89135df54007974",
+  "inputs": [
+    {
+      "style": "cautious",
+      "seed": 1741797911,
+      "record_sha256": "b40f1787577cfdc5fc9950e8b1c1199d44c61f25c27acbca26b998fa1c886908",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "aggressive",
+      "seed": 1741797911,
+      "record_sha256": "873aa6ac20c4e2d22239cfaa11bb68c50ed535e3bc19d375ac42e003d4d946bb",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "cautious",
+      "seed": 1597941849,
+      "record_sha256": "f642937df01c058e8966b3e357df35508cfd80c68a371c0cedfdf5e6c26edbef",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "aggressive",
+      "seed": 1597941849,
+      "record_sha256": "b2ea17f4f21e22b1809ac5e6d59284b696ae4e9245ea119129d069d5ebb7cf35",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "cautious",
+      "seed": 3875114228,
+      "record_sha256": "adfd779e6496e4448ca1ed6612b805d4836409dcaf6706a10fe2373832825fb0",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "aggressive",
+      "seed": 3875114228,
+      "record_sha256": "04b72a55ac3c2bcf4fca7eb84d9287bebd2eee1cfa3e11338983b9493243f722",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "cautious",
+      "seed": 1714166141,
+      "record_sha256": "814f762d42a5d23a6feecb315b51e1637aa06a9720d8ba8bc075c6fe38f66f84",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    },
+    {
+      "style": "aggressive",
+      "seed": 1714166141,
+      "record_sha256": "f2e652d029bebffaf63aedf5d4782e15f9319c0433d0741ac2c9296e85021bf8",
+      "ticks": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42
+      ]
+    }
+  ],
+  "observations": 64,
+  "warmup_rounds": 2,
+  "measured_rounds": 96,
+  "trials_per_style": 3,
+  "order": [
+    [
+      "cautious",
+      "aggressive"
+    ],
+    [
+      "aggressive",
+      "cautious"
+    ],
+    [
+      "cautious",
+      "aggressive"
+    ]
+  ],
+  "environment": {
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+    "logical_processors": 16,
+    "windows": "10.0.26300",
+    "python": "3.10.11"
+  },
+  "latency": "One warm JSONL request and parsed response via Core CLI, wall clock in nanoseconds",
+  "cpu": "Core child user and kernel seconds through the end of the trial, including load and warmup",
+  "memory": "Core child lifetime peak working set bytes sampled before stdin closes"
+}
