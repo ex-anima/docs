@@ -1,6 +1,6 @@
 # Ex Anima 개발 현황
 
-2026-11-30 기준. v0.1.2 Windows x64를 공개했다. 패키지에는 독립 추론 CLI, 2D 전투 Sandbox, 안정형·공격형 예제 모델과 Neural Visualizer가 들어 있다. [v0.1.2 릴리스](https://github.com/ex-anima/docs/releases/tag/v0.1.2) · [Windows x64 ZIP](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip) · [SHA-256](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip.sha256)
+2026-12-04 기준. v0.1.2 Windows x64를 공개했다. 패키지에는 독립 추론 CLI, 2D 전투 Sandbox, 안정형·공격형 예제 모델과 Neural Visualizer가 들어 있다. [v0.1.2 릴리스](https://github.com/ex-anima/docs/releases/tag/v0.1.2) · [Windows x64 ZIP](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip) · [SHA-256](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip.sha256)
 
 ## 릴리스 이력
 
@@ -35,6 +35,14 @@ v0.1.1·v0.1.2 모델은 현재 관측 특성 18개로 6틱마다 결정을 내�
 python -B .\source\experiment-suite\core_candidate.py .\models .\bin\exanima-infer.exe .\bin\exanima-sandbox.exe .\demo-output --seed 1741797911
 ```
 
+## 2026-12-04 맵·회복 후속 검증
+
+- 같은 시드 48개에서 벽 위치와 상대 회복 길이를 교차해 384판을 검증했다. 배포 기본 맵 96판의 기록을 먼저 재현했고, 새 조건의 실패·누락은 0건이었다. 벽 근처에서 공격형의 승리는 회복을 줄였을 때 46/48→19/48로 바뀌었다.
+- 공격형의 벽 근처 회복 활용률은 전체 구간 기준 198/212(93.4%)→178/241(73.9%)였다. 짧은 회복 미사용 63구간 중 45개에는 공격 가능한 판단 틱이 있었다.
+- 두 벽 조건의 공격형 96판을 재사용해 42,662틱의 입력과 7,177개 판단을 대조했다. 대상 45구간의 공격 가능 판단 126개에서 모델의 능력 선택은 모두 `none`이었다. 실행기 차단은 0건이었다. 첫 공격 가능 틱까지 `retreat+none`이 이어졌다는 가설은 기각했다.
+
+[검증 방법과 결과 데이터](experiments/v0.1.2-recovery-analysis/README.md) · [Notion 실험 기록](https://app.notion.com/p/4252b85101c8815a8ffaeb0d144cd0e0)
+
 ## Windows x64 자원 기준선
 
 Ryzen 7 7800X3D, Windows 빌드 26300과 v0.1.1 바이너리의 측정값이다. 학습은 성향별 세 번 실행했고, Core CLI 추론은 모델별 18,432건을 측정했다. 왕복 지연에는 Python의 JSONL 파이프 입출력과 응답 파싱이 포함된다.
@@ -54,3 +62,16 @@ Ryzen 7 7800X3D, Windows 빌드 26300과 v0.1.1 바이너리의 측정값이다.
 - 공격형은 추가 시연의 4번째·6번째를 포함한 조합이 독립 평가에서 학습 시드 3/5개로 종합 개선 조건을 충족했다. 별도 출시 시드 평가를 통과한 모델은 학습 시드 7이다.
 - 직전 0.1·0.2초를 쌓은 관측 이력은 종합 개선 조건을 충족한 학습 시드가 0/5개였다. 배포 모델은 현재 관측을 유지한다. Adam, 1·3·5·10·20·30·60분 시연 분량 비교와 타 플랫폼 검증은 후속 검토 범위다. 변경 배치 `inset`은 전이 평가에 사용한다.
 - [실험 결과와 판단 근거](https://app.notion.com/p/4252b85101c8815a8ffaeb0d144cd0e0) · [프로젝트 홈](https://app.notion.com/p/4252b85101c88069b816cea6429a0b8f)
+
+## 후속 작업
+
+아래 항목을 Ex Anima Development의 `Backlog`에 기록한다. 착수 순서와 일정은 각 작업에서 정한다.
+
+- **시연 시간별 성향 재현 검증** · 안정형·공격형의 1·3·5·10·20·30·60분 시연량을 비교해 원하는 성향을 재현하는 데 필요한 시연량을 확인한다.
+- **다중 개체 성능과 타 플랫폼 검증** · 여러 개체가 한 장면에서 움직이는 상황에서 추론·상태 갱신·렌더링 비용을 측정한다. Windows x64 외 검증 범위는 착수 시 정한다.
+- **Adam과 SGD 비교 검증** · 동일한 데이터와 모델 구조에서 Adam과 현재 SGD를 비교한다. 채택 여부는 결과를 검토한 뒤 결정한다.
+- **짧은 회복에서 공격형 근접 선택 점수 분석** · 짧은 회복의 공격 가능 판단에서 근접 공격을 고른 경우와 놓친 경우를 비교한다. 기존 관측과 배포 가중치를 사용한다.
+- **다른 상대 행동에서 성향 검증** · 회복 길이 비교를 이어, 추격 방식이나 공격 패턴이 다른 상대에게 두 모델의 성향이 유지되는지 평가한다.
+- **Windows Sandbox 창 리플레이 관전** · Windows Sandbox 창에서 기존 에피소드 기록을 관전하는 기능 후보다. 재생 범위와 조작은 착수 시 확정한다.
+
+[GitHub Projects](https://github.com/orgs/ex-anima/projects/1/views/1) · [Notion 작업 보드](https://app.notion.com/p/4252b85101c881fcb6e6c33f7da33ffa)

@@ -1,0 +1,1190 @@
+{
+  "release": "v0.1.2",
+  "source_base_commits": {
+    "core": "93f136b4f05d4cc8cd9f5c0b8899a27883c36c0f",
+    "combat-sandbox": "9e0397b78746db8ef90d4b0a0fdbb1fbac4301fb",
+    "experiment-suite": "36b20803806c0ac1239c6e325d0b5ee570e7c56e",
+    "docs": "a1adc5325a798fb2470dded92a60ade2e91b4dfe",
+    "neural-visualizer": "556688de5fd75b7950aeb9174b54be9ff9d79e29"
+  },
+  "release_protocol": {
+    "candidate_sha256": "62f5b1da14662fdbe6f5c63e7619f37d64b39f54d3746bebf84130d7a47ffca2",
+    "inference_sha256": "db8a95a452bade1d1b3c2335a397315c64d292b92640db64971fc0329cf5854d",
+    "sandbox_sha256": "49fff79947c418a6bb15b98d70784401e580515b388ddfd7c4cd5f5b07411866",
+    "layout": "standard",
+    "seeds": [
+      1741797911,
+      1597941849,
+      3875114228,
+      1714166141,
+      1653573579,
+      1804767414,
+      2878414017,
+      4154503956,
+      3825265939,
+      900687829,
+      1295854445,
+      97431795,
+      1839542433,
+      1585864652,
+      3957097066,
+      3407074950,
+      421930278,
+      3659270974,
+      3508969249,
+      3626066450,
+      1916943221,
+      2375913611,
+      2510995839,
+      2658233192,
+      3969745516,
+      1418059587,
+      3791761847,
+      1741566495,
+      3993642753,
+      2092160645,
+      3693848844,
+      2578778804,
+      2824829469,
+      2378927909,
+      1982763636,
+      2924123377,
+      1255318708,
+      3895542242,
+      1429356599,
+      1669771024,
+      2697091639,
+      2451002100,
+      2779595769,
+      3154429856,
+      2382787475,
+      979187061,
+      3050405732,
+      2915073836
+    ],
+    "models": {
+      "cautious": {
+        "movement": "screen",
+        "sha256": {
+          "model.json": "37353cdd70216385bb24c97451fec3e7295c2d0bf3b45b1fb5f41a2d5fedd252",
+          "weights.bin": "04b6a5fa2813a3119dd43006a948b8a51234e3fbb3aa22c0114ce6b4d2462377"
+        }
+      },
+      "aggressive": {
+        "movement": "relative",
+        "sha256": {
+          "model.json": "f3457086feb5af1e84768d266dd61aa14c9cbbad13753388645abee4d8831118",
+          "weights.bin": "4de15c280bda60d400ba7e98e6b4afa7112e7eb9c5c713bd15f707e933c66619"
+        }
+      }
+    },
+    "tick_limit": 3600,
+    "decision_interval_ticks": 6
+  },
+  "release_control": {
+    "expected": 96,
+    "matched": 96,
+    "exit_code": 0
+  },
+  "generalization": {
+    "episodes": 384,
+    "conditions": {
+      "open-standard": {
+        "left_wall": 22,
+        "base_opponent_recovery_ticks_inclusive": [
+          62,
+          74
+        ]
+      },
+      "wall-standard": {
+        "left_wall": 185,
+        "base_opponent_recovery_ticks_inclusive": [
+          62,
+          74
+        ]
+      },
+      "open-short": {
+        "left_wall": 22,
+        "base_opponent_recovery_ticks_inclusive": [
+          32,
+          48
+        ]
+      },
+      "wall-short": {
+        "left_wall": 185,
+        "base_opponent_recovery_ticks_inclusive": [
+          32,
+          48
+        ]
+      }
+    },
+    "start_alignment": true,
+    "groups": {
+      "open-standard": {
+        "cautious": {
+          "episodes": 48,
+          "outcomes": {
+            "won": 48
+          },
+          "median_attack_distance": 178.29746216991876,
+          "median_retreat_share": 0.7596439169139466,
+          "median_first_approach_tick": 30.0,
+          "exposed_ticks": 1572,
+          "windup_ticks": 3957,
+          "recovery_melee_episodes": 0,
+          "recovery_melee_attempts": 0,
+          "median_melee_delay": null,
+          "recovery_windows": 105,
+          "observed_recovery_range": [
+            62,
+            74
+          ],
+          "recovery_windows_with_melee": 0,
+          "player_left_contact_episodes": 0,
+          "player_left_block_episodes": 0,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 264
+        },
+        "aggressive": {
+          "episodes": 48,
+          "outcomes": {
+            "limit": 9,
+            "won": 35,
+            "lost": 4
+          },
+          "median_attack_distance": 41.25354606372554,
+          "median_retreat_share": 0.31702350965575143,
+          "median_first_approach_tick": 63.0,
+          "exposed_ticks": 10061,
+          "windup_ticks": 19237,
+          "recovery_melee_episodes": 42,
+          "recovery_melee_attempts": 179,
+          "median_melee_delay": 49,
+          "recovery_windows": 528,
+          "observed_recovery_range": [
+            62,
+            74
+          ],
+          "recovery_windows_with_melee": 172,
+          "player_left_contact_episodes": 10,
+          "player_left_block_episodes": 10,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 1960
+        }
+      },
+      "wall-standard": {
+        "cautious": {
+          "episodes": 48,
+          "outcomes": {
+            "won": 48
+          },
+          "median_attack_distance": 151.92193693164427,
+          "median_retreat_share": 0.6814888010540184,
+          "median_first_approach_tick": 18.0,
+          "exposed_ticks": 2602,
+          "windup_ticks": 4461,
+          "recovery_melee_episodes": 0,
+          "recovery_melee_attempts": 0,
+          "median_melee_delay": null,
+          "recovery_windows": 118,
+          "observed_recovery_range": [
+            62,
+            74
+          ],
+          "recovery_windows_with_melee": 0,
+          "player_left_contact_episodes": 47,
+          "player_left_block_episodes": 47,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 1056
+        },
+        "aggressive": {
+          "episodes": 48,
+          "outcomes": {
+            "won": 46,
+            "lost": 2
+          },
+          "median_attack_distance": 49.61496687575847,
+          "median_retreat_share": 0.28034583321059303,
+          "median_first_approach_tick": 60.0,
+          "exposed_ticks": 6844,
+          "windup_ticks": 7706,
+          "recovery_melee_episodes": 48,
+          "recovery_melee_attempts": 199,
+          "median_melee_delay": 45,
+          "recovery_windows": 212,
+          "observed_recovery_range": [
+            62,
+            74
+          ],
+          "recovery_windows_with_melee": 198,
+          "player_left_contact_episodes": 48,
+          "player_left_block_episodes": 48,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 3632
+        }
+      },
+      "open-short": {
+        "cautious": {
+          "episodes": 48,
+          "outcomes": {
+            "won": 48
+          },
+          "median_attack_distance": 163.66636686619074,
+          "median_retreat_share": 0.7795630869742752,
+          "median_first_approach_tick": 30.0,
+          "exposed_ticks": 1852,
+          "windup_ticks": 5118,
+          "recovery_melee_episodes": 0,
+          "recovery_melee_attempts": 0,
+          "median_melee_delay": null,
+          "recovery_windows": 133,
+          "observed_recovery_range": [
+            32,
+            48
+          ],
+          "recovery_windows_with_melee": 0,
+          "player_left_contact_episodes": 1,
+          "player_left_block_episodes": 1,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 288
+        },
+        "aggressive": {
+          "episodes": 48,
+          "outcomes": {
+            "lost": 15,
+            "limit": 21,
+            "won": 12
+          },
+          "median_attack_distance": 49.01232377980961,
+          "median_retreat_share": 0.3340444021678498,
+          "median_first_approach_tick": 42.0,
+          "exposed_ticks": 18260,
+          "windup_ticks": 47353,
+          "recovery_melee_episodes": 36,
+          "recovery_melee_attempts": 118,
+          "median_melee_delay": 28.0,
+          "recovery_windows": 1295,
+          "observed_recovery_range": [
+            32,
+            48
+          ],
+          "recovery_windows_with_melee": 118,
+          "player_left_contact_episodes": 28,
+          "player_left_block_episodes": 28,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 2484
+        }
+      },
+      "wall-short": {
+        "cautious": {
+          "episodes": 48,
+          "outcomes": {
+            "won": 48
+          },
+          "median_attack_distance": 146.57832215014037,
+          "median_retreat_share": 0.741834523325787,
+          "median_first_approach_tick": 18.0,
+          "exposed_ticks": 3020,
+          "windup_ticks": 5178,
+          "recovery_melee_episodes": 0,
+          "recovery_melee_attempts": 0,
+          "median_melee_delay": null,
+          "recovery_windows": 139,
+          "observed_recovery_range": [
+            32,
+            48
+          ],
+          "recovery_windows_with_melee": 0,
+          "player_left_contact_episodes": 48,
+          "player_left_block_episodes": 48,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 960
+        },
+        "aggressive": {
+          "episodes": 48,
+          "outcomes": {
+            "lost": 29,
+            "won": 19
+          },
+          "median_attack_distance": 61.07130447055359,
+          "median_retreat_share": 0.29455226421518554,
+          "median_first_approach_tick": 42.0,
+          "exposed_ticks": 8630,
+          "windup_ticks": 9720,
+          "recovery_melee_episodes": 47,
+          "recovery_melee_attempts": 178,
+          "median_melee_delay": 22.0,
+          "recovery_windows": 241,
+          "observed_recovery_range": [
+            32,
+            48
+          ],
+          "recovery_windows_with_melee": 178,
+          "player_left_contact_episodes": 48,
+          "player_left_block_episodes": 48,
+          "enemy_left_contact_episodes": 0,
+          "total_received_damage": 4340
+        }
+      }
+    },
+    "model_comparison": {
+      "open-standard": {
+        "matched_seeds": 48,
+        "style_rule_pass": 42,
+        "cautious_minus_aggressive_attack_distance": {
+          "increased": 42,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 6,
+          "median_paired_change": 132.82978117749147
+        },
+        "cautious_minus_aggressive_retreat_share": {
+          "increased": 46,
+          "equal": 0,
+          "decreased": 2,
+          "unavailable": 0,
+          "median_paired_change": 0.44075057859791444
+        },
+        "aggressive_approach_lead_ticks": {
+          "increased": 5,
+          "equal": 0,
+          "decreased": 43,
+          "unavailable": 0,
+          "median_paired_change": -39.0
+        },
+        "aggressive_minus_cautious_recovery_melee": {
+          "increased": 42,
+          "equal": 6,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 4.0
+        }
+      },
+      "wall-standard": {
+        "matched_seeds": 48,
+        "style_rule_pass": 48,
+        "cautious_minus_aggressive_attack_distance": {
+          "increased": 48,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 97.55888981232161
+        },
+        "cautious_minus_aggressive_retreat_share": {
+          "increased": 48,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 0.3809021673522506
+        },
+        "aggressive_approach_lead_ticks": {
+          "increased": 1,
+          "equal": 0,
+          "decreased": 47,
+          "unavailable": 0,
+          "median_paired_change": -43.5
+        },
+        "aggressive_minus_cautious_recovery_melee": {
+          "increased": 48,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 4.0
+        }
+      },
+      "open-short": {
+        "matched_seeds": 48,
+        "style_rule_pass": 36,
+        "cautious_minus_aggressive_attack_distance": {
+          "increased": 36,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 12,
+          "median_paired_change": 112.9619725901263
+        },
+        "cautious_minus_aggressive_retreat_share": {
+          "increased": 48,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 0.44780026094799574
+        },
+        "aggressive_approach_lead_ticks": {
+          "increased": 7,
+          "equal": 0,
+          "decreased": 41,
+          "unavailable": 0,
+          "median_paired_change": -24.0
+        },
+        "aggressive_minus_cautious_recovery_melee": {
+          "increased": 36,
+          "equal": 12,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 3.0
+        }
+      },
+      "wall-short": {
+        "matched_seeds": 48,
+        "style_rule_pass": 47,
+        "cautious_minus_aggressive_attack_distance": {
+          "increased": 47,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 1,
+          "median_paired_change": 85.59649782020844
+        },
+        "cautious_minus_aggressive_retreat_share": {
+          "increased": 48,
+          "equal": 0,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 0.4374653438298082
+        },
+        "aggressive_approach_lead_ticks": {
+          "increased": 1,
+          "equal": 1,
+          "decreased": 46,
+          "unavailable": 0,
+          "median_paired_change": -24.0
+        },
+        "aggressive_minus_cautious_recovery_melee": {
+          "increased": 47,
+          "equal": 1,
+          "decreased": 0,
+          "unavailable": 0,
+          "median_paired_change": 4.0
+        }
+      }
+    },
+    "tick_limit_count": 30,
+    "closer_spawn_approach_counts": {
+      "aggressive_earlier_in_release": 37,
+      "aggressive_earlier_with_closer_opponent": 5,
+      "aggressive_earlier_in_both": 5
+    }
+  },
+  "recovery": {
+    "groups": {
+      "wall-standard": {
+        "first": {
+          "windows": 48,
+          "requested_windows": 48,
+          "applied_windows": 48,
+          "applied_melee": 48,
+          "damaging_melee": 48,
+          "unapplied_requests": 0,
+          "request_delay": 46.0,
+          "application_delay": 46.0,
+          "request_remaining_ticks": 22.0,
+          "application_remaining_ticks": 22.0,
+          "misses": {
+            "outside_range": 0,
+            "inside_range_no_request": 0,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 0,
+          "inside_no_request_with_ready_decision": 0,
+          "wall_blocked_windows": 29,
+          "wall_blocked_misses": 0,
+          "episode_ended_during_recovery": 0,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all": {
+          "windows": 212,
+          "requested_windows": 198,
+          "applied_windows": 198,
+          "applied_melee": 199,
+          "damaging_melee": 199,
+          "unapplied_requests": 0,
+          "request_delay": 44.5,
+          "application_delay": 44.5,
+          "request_remaining_ticks": 23.0,
+          "application_remaining_ticks": 23.0,
+          "misses": {
+            "outside_range": 4,
+            "inside_range_no_request": 10,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 10,
+          "inside_no_request_with_ready_decision": 10,
+          "wall_blocked_windows": 147,
+          "wall_blocked_misses": 13,
+          "episode_ended_during_recovery": 44,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all_applied_melee_delay_median": 45,
+        "outcomes": {
+          "won": 46,
+          "lost": 2
+        }
+      },
+      "wall-short": {
+        "first": {
+          "windows": 48,
+          "requested_windows": 45,
+          "applied_windows": 45,
+          "applied_melee": 45,
+          "damaging_melee": 45,
+          "unapplied_requests": 0,
+          "request_delay": 25,
+          "application_delay": 25,
+          "request_remaining_ticks": 16,
+          "application_remaining_ticks": 16,
+          "misses": {
+            "outside_range": 1,
+            "inside_range_no_request": 2,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 2,
+          "inside_no_request_with_ready_decision": 2,
+          "wall_blocked_windows": 10,
+          "wall_blocked_misses": 1,
+          "episode_ended_during_recovery": 0,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all": {
+          "windows": 241,
+          "requested_windows": 178,
+          "applied_windows": 178,
+          "applied_melee": 178,
+          "damaging_melee": 178,
+          "unapplied_requests": 0,
+          "request_delay": 22.0,
+          "application_delay": 22.0,
+          "request_remaining_ticks": 19.0,
+          "application_remaining_ticks": 19.0,
+          "misses": {
+            "outside_range": 18,
+            "inside_range_no_request": 45,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 45,
+          "inside_no_request_with_ready_decision": 45,
+          "wall_blocked_windows": 113,
+          "wall_blocked_misses": 36,
+          "episode_ended_during_recovery": 19,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all_applied_melee_delay_median": 22.0,
+        "outcomes": {
+          "lost": 29,
+          "won": 19
+        }
+      },
+      "open-standard": {
+        "first": {
+          "windows": 48,
+          "requested_windows": 31,
+          "applied_windows": 31,
+          "applied_melee": 31,
+          "damaging_melee": 31,
+          "unapplied_requests": 0,
+          "request_delay": 52,
+          "application_delay": 52,
+          "request_remaining_ticks": 14,
+          "application_remaining_ticks": 14,
+          "misses": {
+            "outside_range": 8,
+            "inside_range_no_request": 9,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 9,
+          "inside_no_request_with_ready_decision": 9,
+          "wall_blocked_windows": 0,
+          "wall_blocked_misses": 0,
+          "episode_ended_during_recovery": 0,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all": {
+          "windows": 528,
+          "requested_windows": 172,
+          "applied_windows": 172,
+          "applied_melee": 179,
+          "damaging_melee": 179,
+          "unapplied_requests": 0,
+          "request_delay": 48.0,
+          "application_delay": 48.0,
+          "request_remaining_ticks": 20.0,
+          "application_remaining_ticks": 20.0,
+          "misses": {
+            "outside_range": 38,
+            "inside_range_no_request": 312,
+            "requested_not_applied": 0,
+            "unknown": 6
+          },
+          "unknown_reasons": {
+            "episode_ended": 6
+          },
+          "inside_no_request_with_ready_tick": 312,
+          "inside_no_request_with_ready_decision": 312,
+          "wall_blocked_windows": 9,
+          "wall_blocked_misses": 9,
+          "episode_ended_during_recovery": 41,
+          "episode_ended_during_missed_recovery": 6
+        },
+        "all_applied_melee_delay_median": 49,
+        "outcomes": {
+          "limit": 9,
+          "won": 35,
+          "lost": 4
+        }
+      },
+      "open-short": {
+        "first": {
+          "windows": 48,
+          "requested_windows": 9,
+          "applied_windows": 9,
+          "applied_melee": 9,
+          "damaging_melee": 9,
+          "unapplied_requests": 0,
+          "request_delay": 40,
+          "application_delay": 40,
+          "request_remaining_ticks": 5,
+          "application_remaining_ticks": 5,
+          "misses": {
+            "outside_range": 11,
+            "inside_range_no_request": 28,
+            "requested_not_applied": 0,
+            "unknown": 0
+          },
+          "unknown_reasons": {},
+          "inside_no_request_with_ready_tick": 28,
+          "inside_no_request_with_ready_decision": 28,
+          "wall_blocked_windows": 0,
+          "wall_blocked_misses": 0,
+          "episode_ended_during_recovery": 0,
+          "episode_ended_during_missed_recovery": 0
+        },
+        "all": {
+          "windows": 1295,
+          "requested_windows": 118,
+          "applied_windows": 118,
+          "applied_melee": 118,
+          "damaging_melee": 118,
+          "unapplied_requests": 0,
+          "request_delay": 28.0,
+          "application_delay": 28.0,
+          "request_remaining_ticks": 15.0,
+          "application_remaining_ticks": 15.0,
+          "misses": {
+            "outside_range": 536,
+            "inside_range_no_request": 630,
+            "requested_not_applied": 0,
+            "unknown": 11
+          },
+          "unknown_reasons": {
+            "episode_ended": 11
+          },
+          "inside_no_request_with_ready_tick": 630,
+          "inside_no_request_with_ready_decision": 630,
+          "wall_blocked_windows": 23,
+          "wall_blocked_misses": 22,
+          "episode_ended_during_recovery": 23,
+          "episode_ended_during_missed_recovery": 11
+        },
+        "all_applied_melee_delay_median": 28.0,
+        "outcomes": {
+          "lost": 15,
+          "limit": 21,
+          "won": 12
+        }
+      }
+    },
+    "wall_outcome_cohorts": {
+      "win_to_loss": {
+        "seeds": 27,
+        "paired_rate_median_change": 0.0,
+        "paired_rate_decreased_seeds": 9,
+        "first_applied_to_missed_seeds": 1,
+        "at_least_one_outside_miss_in_short_seeds": 10,
+        "at_least_one_inside_no_request_miss_in_short_seeds": 10,
+        "at_least_one_wall_blocked_miss_in_short_seeds": 10,
+        "all_short_windows_applied_seeds": 17,
+        "wall-standard": {
+          "all": {
+            "windows": 126,
+            "requested_windows": 114,
+            "applied_windows": 114,
+            "applied_melee": 114,
+            "damaging_melee": 114,
+            "unapplied_requests": 0,
+            "request_delay": 44.0,
+            "application_delay": 44.0,
+            "request_remaining_ticks": 25.0,
+            "application_remaining_ticks": 25.0,
+            "misses": {
+              "outside_range": 2,
+              "inside_range_no_request": 10,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 10,
+            "inside_no_request_with_ready_decision": 10,
+            "wall_blocked_windows": 102,
+            "wall_blocked_misses": 11,
+            "episode_ended_during_recovery": 25,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 27,
+            "requested_windows": 27,
+            "applied_windows": 27,
+            "applied_melee": 27,
+            "damaging_melee": 27,
+            "unapplied_requests": 0,
+            "request_delay": 44,
+            "application_delay": 44,
+            "request_remaining_ticks": 24,
+            "application_remaining_ticks": 24,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 23,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        },
+        "wall-short": {
+          "all": {
+            "windows": 126,
+            "requested_windows": 94,
+            "applied_windows": 94,
+            "applied_melee": 94,
+            "damaging_melee": 94,
+            "unapplied_requests": 0,
+            "request_delay": 20.0,
+            "application_delay": 20.0,
+            "request_remaining_ticks": 19.0,
+            "application_remaining_ticks": 19.0,
+            "misses": {
+              "outside_range": 11,
+              "inside_range_no_request": 21,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 21,
+            "inside_no_request_with_ready_decision": 21,
+            "wall_blocked_windows": 83,
+            "wall_blocked_misses": 29,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 27,
+            "requested_windows": 26,
+            "applied_windows": 26,
+            "applied_melee": 26,
+            "damaging_melee": 26,
+            "unapplied_requests": 0,
+            "request_delay": 22.0,
+            "application_delay": 22.0,
+            "request_remaining_ticks": 16.5,
+            "application_remaining_ticks": 16.5,
+            "misses": {
+              "outside_range": 1,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 5,
+            "wall_blocked_misses": 1,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        }
+      },
+      "win_to_win": {
+        "seeds": 19,
+        "paired_rate_median_change": 0.0,
+        "paired_rate_decreased_seeds": 7,
+        "first_applied_to_missed_seeds": 2,
+        "at_least_one_outside_miss_in_short_seeds": 2,
+        "at_least_one_inside_no_request_miss_in_short_seeds": 7,
+        "at_least_one_wall_blocked_miss_in_short_seeds": 1,
+        "all_short_windows_applied_seeds": 12,
+        "wall-standard": {
+          "all": {
+            "windows": 78,
+            "requested_windows": 76,
+            "applied_windows": 76,
+            "applied_melee": 77,
+            "damaging_melee": 77,
+            "unapplied_requests": 0,
+            "request_delay": 46.0,
+            "application_delay": 46.0,
+            "request_remaining_ticks": 22.0,
+            "application_remaining_ticks": 22.0,
+            "misses": {
+              "outside_range": 2,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 38,
+            "wall_blocked_misses": 2,
+            "episode_ended_during_recovery": 19,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 19,
+            "requested_windows": 19,
+            "applied_windows": 19,
+            "applied_melee": 19,
+            "damaging_melee": 19,
+            "unapplied_requests": 0,
+            "request_delay": 48,
+            "application_delay": 48,
+            "request_remaining_ticks": 20,
+            "application_remaining_ticks": 20,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 4,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        },
+        "wall-short": {
+          "all": {
+            "windows": 103,
+            "requested_windows": 78,
+            "applied_windows": 78,
+            "applied_melee": 78,
+            "damaging_melee": 78,
+            "unapplied_requests": 0,
+            "request_delay": 24.0,
+            "application_delay": 24.0,
+            "request_remaining_ticks": 17.0,
+            "application_remaining_ticks": 17.0,
+            "misses": {
+              "outside_range": 4,
+              "inside_range_no_request": 21,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 21,
+            "inside_no_request_with_ready_decision": 21,
+            "wall_blocked_windows": 20,
+            "wall_blocked_misses": 1,
+            "episode_ended_during_recovery": 19,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 19,
+            "requested_windows": 17,
+            "applied_windows": 17,
+            "applied_melee": 17,
+            "damaging_melee": 17,
+            "unapplied_requests": 0,
+            "request_delay": 26,
+            "application_delay": 26,
+            "request_remaining_ticks": 15,
+            "application_remaining_ticks": 15,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 2,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 2,
+            "inside_no_request_with_ready_decision": 2,
+            "wall_blocked_windows": 3,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        }
+      },
+      "loss_to_loss": {
+        "seeds": 2,
+        "paired_rate_median_change": -0.5,
+        "paired_rate_decreased_seeds": 2,
+        "first_applied_to_missed_seeds": 0,
+        "at_least_one_outside_miss_in_short_seeds": 2,
+        "at_least_one_inside_no_request_miss_in_short_seeds": 2,
+        "at_least_one_wall_blocked_miss_in_short_seeds": 2,
+        "all_short_windows_applied_seeds": 0,
+        "wall-standard": {
+          "all": {
+            "windows": 8,
+            "requested_windows": 8,
+            "applied_windows": 8,
+            "applied_melee": 8,
+            "damaging_melee": 8,
+            "unapplied_requests": 0,
+            "request_delay": 44.5,
+            "application_delay": 44.5,
+            "request_remaining_ticks": 24.0,
+            "application_remaining_ticks": 24.0,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 7,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 2,
+            "requested_windows": 2,
+            "applied_windows": 2,
+            "applied_melee": 2,
+            "damaging_melee": 2,
+            "unapplied_requests": 0,
+            "request_delay": 47.0,
+            "application_delay": 47.0,
+            "request_remaining_ticks": 23.5,
+            "application_remaining_ticks": 23.5,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 2,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        },
+        "wall-short": {
+          "all": {
+            "windows": 12,
+            "requested_windows": 6,
+            "applied_windows": 6,
+            "applied_melee": 6,
+            "damaging_melee": 6,
+            "unapplied_requests": 0,
+            "request_delay": 22.5,
+            "application_delay": 22.5,
+            "request_remaining_ticks": 20.0,
+            "application_remaining_ticks": 20.0,
+            "misses": {
+              "outside_range": 3,
+              "inside_range_no_request": 3,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 3,
+            "inside_no_request_with_ready_decision": 3,
+            "wall_blocked_windows": 10,
+            "wall_blocked_misses": 6,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          },
+          "first": {
+            "windows": 2,
+            "requested_windows": 2,
+            "applied_windows": 2,
+            "applied_melee": 2,
+            "damaging_melee": 2,
+            "unapplied_requests": 0,
+            "request_delay": 23.0,
+            "application_delay": 23.0,
+            "request_remaining_ticks": 20.0,
+            "application_remaining_ticks": 20.0,
+            "misses": {
+              "outside_range": 0,
+              "inside_range_no_request": 0,
+              "requested_not_applied": 0,
+              "unknown": 0
+            },
+            "unknown_reasons": {},
+            "inside_no_request_with_ready_tick": 0,
+            "inside_no_request_with_ready_decision": 0,
+            "wall_blocked_windows": 2,
+            "wall_blocked_misses": 0,
+            "episode_ended_during_recovery": 0,
+            "episode_ended_during_missed_recovery": 0
+          }
+        }
+      }
+    }
+  },
+  "attribution": {
+    "episodes_verified": 96,
+    "compared_game_ticks": 42662,
+    "reconstructed_model_decisions": 7177,
+    "conditions": {
+      "wall-standard": {
+        "selected_windows": 10,
+        "excluded_outside_windows": 4,
+        "selected_windows_excluded_due_to_parity": 0,
+        "selected_windows_with_wall_block": 9,
+        "first": {
+          "denominator": 10,
+          "model_did_not_choose_melee": 10,
+          "runner_blocked_melee": 0,
+          "melee_sent": 0,
+          "unknown": 0,
+          "raw_label_counts": {
+            "approach+none": 9,
+            "retreat+none": 1
+          },
+          "retreat_none": 1,
+          "consecutive_retreat_none": 0,
+          "left_wall_block_same_tick": 0,
+          "retreat_none_and_wall_block_same_tick": 0
+        },
+        "later": {
+          "denominator": 44,
+          "model_did_not_choose_melee": 44,
+          "runner_blocked_melee": 0,
+          "melee_sent": 0,
+          "unknown": 0,
+          "raw_label_counts": {
+            "approach+none": 15,
+            "retreat+none": 29
+          },
+          "retreat_none": 29,
+          "consecutive_retreat_none": 20,
+          "left_wall_block_same_tick": 3,
+          "retreat_none_and_wall_block_same_tick": 3
+        }
+      },
+      "wall-short": {
+        "selected_windows": 45,
+        "excluded_outside_windows": 18,
+        "selected_windows_excluded_due_to_parity": 0,
+        "selected_windows_with_wall_block": 22,
+        "first": {
+          "denominator": 45,
+          "model_did_not_choose_melee": 45,
+          "runner_blocked_melee": 0,
+          "melee_sent": 0,
+          "unknown": 0,
+          "raw_label_counts": {
+            "approach+none": 30,
+            "retreat+none": 15
+          },
+          "retreat_none": 15,
+          "consecutive_retreat_none": 0,
+          "left_wall_block_same_tick": 0,
+          "retreat_none_and_wall_block_same_tick": 0
+        },
+        "later": {
+          "denominator": 81,
+          "model_did_not_choose_melee": 81,
+          "runner_blocked_melee": 0,
+          "melee_sent": 0,
+          "unknown": 0,
+          "raw_label_counts": {
+            "retreat+none": 56,
+            "approach+none": 18,
+            "hold+none": 7
+          },
+          "retreat_none": 56,
+          "consecutive_retreat_none": 28,
+          "left_wall_block_same_tick": 5,
+          "retreat_none_and_wall_block_same_tick": 5
+        }
+      }
+    },
+    "representative": {
+      "seed": 2375913611,
+      "window": 5,
+      "wall-standard": {
+        "condition": "wall-standard",
+        "seed": 2375913611,
+        "tick": 558,
+        "raw_label": "approach+melee",
+        "previous_decision_label": "approach+melee",
+        "pending_before_gate": "melee",
+        "move_x_sent": -1,
+        "move_y_sent": 0,
+        "sent_ability": "melee",
+        "applied_ability": "melee",
+        "melee_block_reasons": "",
+        "in_melee_range": true,
+        "melee_cd": 0,
+        "parry_ticks": 0,
+        "dodge_ticks": 0,
+        "enemy_recovery": 41,
+        "eligible_decision": true,
+        "left_wall_block_same_tick": false,
+        "window_start_tick": 527,
+        "last_window_tick": 558
+      },
+      "wall-short": {
+        "condition": "wall-short",
+        "seed": 2375913611,
+        "tick": 426,
+        "raw_label": "approach+none",
+        "previous_decision_label": "approach+none",
+        "pending_before_gate": "none",
+        "move_x_sent": 0,
+        "move_y_sent": -1,
+        "sent_ability": "none",
+        "applied_ability": "none",
+        "melee_block_reasons": "",
+        "in_melee_range": true,
+        "melee_cd": 0,
+        "parry_ticks": 0,
+        "dodge_ticks": 0,
+        "enemy_recovery": 27,
+        "eligible_decision": true,
+        "left_wall_block_same_tick": false,
+        "window": 5,
+        "window_start_tick": 412,
+        "window_end_tick": 453,
+        "window_wall_blocked": false,
+        "type": "first",
+        "attribution": "model_non_melee"
+      }
+    }
+  },
+  "sha256": {
+    "archived_generalization_protocol": "0b61e4ce814df345ce1bf13dc24819372bb91acaa4360cc4143027e953916319",
+    "archived_generalization_analysis": "d9b55b8cbc71c7a4570698a2b5d2a3ffae6f86d87b9c3166c33e46ba7a5eb425",
+    "archived_recovery_windows": "bf0af6f8cff6831cb352cf56007553e03f32ffaa0871be31b46b2bb87741c40f",
+    "archived_recovery_analysis": "1d6c8a4464f3ef334a714f963d852880ae51eb2f1b68e2cd319d2ad5e8d00397",
+    "archived_attribution_analysis": "e0a5d16a68890b65b941e690b4a3ed0ed69ace23bc7f5edae636de684b267436",
+    "published_eligible_decisions": "4395611408b5b93b316bf6255e576a46445c3227553cd4360ab80437171ef992",
+    "published_parity": "c2b96ea703391b98d5f132b29885a3b5c3aa9ea71f66e9ba70354c0a871caadd"
+  }
+}
