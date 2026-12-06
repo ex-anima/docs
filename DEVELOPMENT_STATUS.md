@@ -1,6 +1,6 @@
 # Ex Anima 개발 현황
 
-2026-12-04 기준. v0.1.2 Windows x64를 공개했다. 패키지에는 독립 추론 CLI, 2D 전투 Sandbox, 안정형·공격형 예제 모델과 Neural Visualizer가 들어 있다. [v0.1.2 릴리스](https://github.com/ex-anima/docs/releases/tag/v0.1.2) · [Windows x64 ZIP](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip) · [SHA-256](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip.sha256)
+2026-12-06 기준. 최신 공개 릴리스는 v0.1.2 Windows x64다. 패키지에는 독립 추론 CLI, 2D 전투 Sandbox, 안정형·공격형 예제 모델과 Neural Visualizer가 들어 있다. [v0.1.2 릴리스](https://github.com/ex-anima/docs/releases/tag/v0.1.2) · [Windows x64 ZIP](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip) · [SHA-256](https://github.com/ex-anima/docs/releases/download/v0.1.2/ExAnima-v0.1.2-windows-x64.zip.sha256)
 
 ## 릴리스 이력
 
@@ -43,6 +43,18 @@ python -B .\source\experiment-suite\core_candidate.py .\models .\bin\exanima-inf
 
 [검증 방법과 결과 데이터](experiments/v0.1.2-recovery-analysis/README.md) · [Notion 실험 기록](https://app.notion.com/p/4252b85101c8815a8ffaeb0d144cd0e0)
 
+## 2026-12-04 공격형 fixed-X 시드 7 후보 검증
+
+별도 후보 검증에서 v0.1.2 배포 공격형과 두 절대 X 입력을 0.5로 고정한 학습 시드 7 후보를 새 전투 시드 48개로 비교했다. `wall-short` 전체 회복 근접 적용률은 169/240(70.42%)에서 180/224(80.36%)로 올랐다. 첫 회복 근접 적용은 39/48에서 47/48로 늘었다. 기본 배치와 `inset`은 각각 성향 48/48쌍과 48승을 유지했다. 후보 검증의 결론은 **채택 권고**다. 현재 정식 배포본은 v0.1.2다. [Notion 검증 요약](https://app.notion.com/p/4252b85101c88069b816cea6429a0b8f)
+
+## 2026-12-06 추격 방향 변화에서 두 모델의 성향 검증
+
+v0.1.2에 배포된 안정형·공격형 모델을 사용해 상대 추격 방향 세 조건을 동일한 48개 시드에서 **288판** 비교했다. 성향 복합 기준은 직접 추격 **48/48쌍**, 8방향 **48/48쌍**, 4방향 **40/48쌍**이 통과했다. 실행 실패·누락·분석 검증 실패는 각각 0건이다. 안정형은 세 조건에서 각각 48승을 기록했다. 4방향에서 공격형은 40승·5패·틱 한도 3판이었고 승리를 놓친 8판에서는 공격이 한 번도 적용되지 않았다. [실험 요약과 재현 절차](experiments/v0.1.2-opponent-pursuit/README.md)
+
+## 2026-12-06 Windows Sandbox 기록 관전
+
+Windows Sandbox 작업 브랜치에 `--watch`와 `Ctrl+O`를 추가했다. 완결된 에피소드 TSV를 열어 `Space`로 재생·일시정지하고, `→`로 한 틱씩 이동하며, `Home`으로 첫 틱에 돌아간다. 저장된 상태를 표시하며 추론이나 전투 재시뮬레이션을 수행하지 않는다. Windows x64 Release 빌드와 CTest 3/3을 통과했다. 안정형 대표 기록의 시드 `3875114228`에서 0·148·308틱 화면을 확인했다. [관전 구현](https://github.com/ex-anima/combat-sandbox/commit/412417fee5f04dd462d33cbac5c914abf087af0b) · [지원 형식과 조작](SANDBOX_EPISODE_LOG.md#windows에서-기록-관전)
+
 ## Windows x64 자원 기준선
 
 Ryzen 7 7800X3D, Windows 빌드 26300과 v0.1.1 바이너리의 측정값이다. 학습은 성향별 세 번 실행했고, Core CLI 추론은 모델별 18,432건을 측정했다. 왕복 지연에는 Python의 JSONL 파이프 입출력과 응답 파싱이 포함된다.
@@ -70,8 +82,5 @@ Ryzen 7 7800X3D, Windows 빌드 26300과 v0.1.1 바이너리의 측정값이다.
 - **시연 시간별 성향 재현 검증** · 안정형·공격형의 1·3·5·10·20·30·60분 시연량을 비교해 원하는 성향을 재현하는 데 필요한 시연량을 확인한다.
 - **다중 개체 성능과 타 플랫폼 검증** · 여러 개체가 한 장면에서 움직이는 상황에서 추론·상태 갱신·렌더링 비용을 측정한다. Windows x64 외 검증 범위는 착수 시 정한다.
 - **Adam과 SGD 비교 검증** · 동일한 데이터와 모델 구조에서 Adam과 현재 SGD를 비교한다. 채택 여부는 결과를 검토한 뒤 결정한다.
-- **짧은 회복에서 공격형 근접 선택 점수 분석** · 짧은 회복의 공격 가능 판단에서 근접 공격을 고른 경우와 놓친 경우를 비교한다. 기존 관측과 배포 가중치를 사용한다.
-- **다른 상대 행동에서 성향 검증** · 회복 길이 비교를 이어, 추격 방식이나 공격 패턴이 다른 상대에게 두 모델의 성향이 유지되는지 평가한다.
-- **Windows Sandbox 창 리플레이 관전** · Windows Sandbox 창에서 기존 에피소드 기록을 관전하는 기능 후보다. 재생 범위와 조작은 착수 시 확정한다.
 
 [GitHub Projects](https://github.com/orgs/ex-anima/projects/1/views/1) · [Notion 작업 보드](https://app.notion.com/p/4252b85101c881fcb6e6c33f7da33ffa)
